@@ -1,0 +1,77 @@
+# === Python build and cache ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+pip-wheel-metadata/
+.eggs/
+*.spec
+
+# === Virtual environments ===
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# === OS / editor files ===
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# === Logs & runtime ===
+*.log
+*.tmp
+*.bak
+*.old
+*.out
+
+# === Experiment data ===
+hashes.txt
+hashes_test.txt
+hash_dumps/
+results/
+datasets/
+outputs/
+potfile.txt
+*.csv
+*.json
+*.pdf
+*.xlsx
+
+# === Generated code / compiled artifacts ===
+*.exe
+*.dll
+*.bin
+*.o
+*.obj
+*.a
+
+# === Reports and notebooks (optional) ===
+*.ipynb_checkpoints
+*.nbconvert.ipynb
+*.rpt
+*.md~
+*.docx~
+*.pdf~
+
+# === Sensitive configs ===
+config.json
+secrets.json
+.env
+*.pem
+*.key
+
+# === Temporary experiment directories ===
+tmp/
+temp/
+__experiment_cache__/
