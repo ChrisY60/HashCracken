@@ -1,0 +1,102 @@
+import sys
+import time
+import os
+
+ASCII_ART = r"""
+   __ __         __   _____             __          
+  / // /__ ____ / /  / ___/______ _____/ /_____ ___ 
+ / _  / _ `(_-</ _ \/ /__/ __/ _ `/ __/  '_/ -_) _ \
+/_//_/\_,_/___/_//_/\___/_/  \_,_/\__/_/\_\\__/_//_/
+                                                    
+Created by Christian Yankov
+"""
+
+MENU = """
+Please choose an attack mode (ethical lab use only):
+
+  1) Brute-force attack
+  2) Dictionary attack
+  3) Mask attack
+  4) Rule-based attack
+  5) Rainbow-table attack
+
+  q/0) Exit
+"""
+
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+
+def pause(msg="Press Enter to return to menu..."):
+    input(msg)
+
+
+def brute_force_mode():
+    clear_screen()
+    print("== Brute-force mode ==")
+    print("This is a placeholder for the brute-force implementation.")
+    pause()
+
+
+def dictionary_mode():
+    clear_screen()
+    print("== Dictionary attack mode ==")
+    print("This is a placeholder for the dictionary attack implementation.")
+    pause()
+
+
+def mask_mode():
+    clear_screen()
+    print("== Mask attack mode ==")
+    print("This is a placeholder for the mask attack implementation.")
+    pause()
+
+
+def rule_based_mode():
+    clear_screen()
+    print("== Rule-based attack mode ==")
+    print("This is a placeholder for the rule-based attack implementation.")
+    pause()
+
+
+def rainbow_table_mode():
+    clear_screen()
+    print("== Rainbow-table attack mode ==")
+    print("This is a placeholder for the rainbow-table implementation.")
+    pause()
+
+
+MENU_ACTIONS = {
+    '1': brute_force_mode,
+    '2': dictionary_mode,
+    '3': mask_mode,
+    '4': rule_based_mode,
+    '5': rainbow_table_mode,
+}
+
+def main_loop():
+    while True:
+        clear_screen()
+        print(ASCII_ART)
+        print(MENU)
+        choice = input("Enter your choice: ").strip()
+
+        if choice == '0' or choice.lower() in ('q', 'quit', 'exit'):
+            print("Exiting HashCracken.")
+            time.sleep(0.6)
+            return 0
+
+        action = MENU_ACTIONS.get(choice)
+        if action:
+            action()
+        else:
+            print(f"Invalid choice. Please enter a valid one from the menu.")
+            time.sleep(1.2)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main_loop())
+    except KeyboardInterrupt:
+        print("\nInterrupted. Exiting.")
+        sys.exit(0)
