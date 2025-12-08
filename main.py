@@ -3,6 +3,7 @@ import time
 import os
 
 from bruteforce import run_bruteforce
+from dictionary import run_dictionary_attack
 
 ASCII_ART = r"""
    __ __         __   _____             __          
@@ -81,9 +82,25 @@ def brute_force_mode():
 
 def dictionary_mode():
     clear_screen()
-    print("== Dictionary attack mode ==")
-    print("This is a placeholder for the dictionary attack implementation.")
-    pause()
+    print("== Dictionary Attack Mode ==")
+
+    hashfile = input("Enter path to hash file: ").strip()
+    wordlist = input("Enter path to wordlist file: ").strip()
+
+    salt_input = input("Are hashes salted? (y/n): ").strip().lower()
+    salt_mode = salt_input in ('y', 'yes', '1')
+
+    clear_screen()
+    print("Starting dictionary attack...\n")
+
+    run_dictionary_attack(
+        hashfile=hashfile,
+        wordlist_file=wordlist,
+        salt_mode=salt_mode
+    )
+
+    pause("\nPress Enter to return to menu...")
+
 
 
 def mask_mode():
