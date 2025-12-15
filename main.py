@@ -4,6 +4,7 @@ import os
 
 from bruteforce import run_bruteforce
 from dictionary import run_dictionary_attack
+from rainbow import run_rainbow_attack
 
 ASCII_ART = r"""
    __ __         __   _____             __          
@@ -120,7 +121,10 @@ def rule_based_mode():
 def rainbow_table_mode():
     clear_screen()
     print("== Rainbow-table attack mode ==")
-    print("This is a placeholder for the rainbow-table implementation.")
+    hashfile = input("Enter path to hash file: ").strip().strip('"')
+    tablefile = input("Enter path to rainbow table (.tbl): ").strip().strip('"')
+    print("\nStarting rainbow-table attack...\n")
+    run_rainbow_attack(hashfile=hashfile, tablefile=tablefile)
     pause()
 
 
